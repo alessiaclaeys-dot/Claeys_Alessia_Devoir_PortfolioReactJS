@@ -1,0 +1,45 @@
+/* Police Nunito Sans */
+body {
+  font-family: "Nunito Sans", sans-serif;
+  font-weight: 400;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Nunito Sans", sans-serif;
+  font-weight: 600 !important;
+}
+
+strong, b {
+  font-weight: 600;
+}
+
+/* Menu : majuscules, lien actif en gras souligné, soulignement au survol */
+.navbar .nav-link {
+  text-transform: uppercase;
+  transition: color .2s ease;
+}
+.navbar .nav-link:hover,
+.navbar .nav-link:focus {
+  text-decoration: underline;
+}
+.navbar .nav-link.active {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* Pied de page : liens en gras au survol, icônes qui passent au blanc */
+footer a {
+  color: #fff;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+footer a:hover {
+  font-weight: 700;
+}
+footer .social a {
+  font-size: 1.8rem;
+  color: #6c757d;
+}
+footer .social a:hover {
+  color: #fff;
+}
