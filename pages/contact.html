@@ -3,7 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Contact – John Doe</title>
+  <title>Contact – John Doe, développeur web à Lyon</title>
+  <meta name="description" content="Contactez John Doe, développeur web à Lyon, pour un entretien ou une collaboration : formulaire, coordonnées et plan d'accès.">
+  <meta name="author" content="John Doe">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="John Doe">
+  <meta property="og:title" content="Contact – John Doe, développeur web à Lyon">
+  <meta property="og:description" content="Contactez John Doe, développeur web à Lyon, pour un entretien ou une collaboration : formulaire, coordonnées et plan d'accès.">
+  <link rel="icon" type="image/png" href="../assets/images/favicon.png">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -96,9 +104,9 @@
               <div class="invalid-feedback">Merci d'indiquer une adresse email valide.</div>
             </div>
             <div class="mb-2">
-              <input type="tel" class="form-control" id="telephone" name="telephone" placeholder="Votre numéro de téléphone" aria-label="Votre numéro de téléphone"
+              <input type="tel" class="form-control" id="telephone" name="telephone" placeholder="Votre numéro de téléphone" aria-label="Votre numéro de téléphone" required
                      pattern="[0-9 .+\-]{8,}">
-              <div class="invalid-feedback">Le numéro de téléphone n'est pas valide (chiffres, espaces, + . - ; 8 caractères minimum).</div>
+              <div class="invalid-feedback">Merci d'indiquer un numéro de téléphone valide (chiffres, espaces, + . - ; 8 caractères minimum).</div>
             </div>
             <div class="mb-2">
               <input type="text" class="form-control" id="sujet" name="sujet" placeholder="Sujet" aria-label="Sujet" required>
@@ -148,9 +156,9 @@
             <a href="mailto:john.doe@gmail.com">john.doe@gmail.com</a>
           </address>
           <div class="social d-flex gap-2">
-            <a href="https://github.com/" aria-label="GitHub"><i class="bi bi-github"></i></a>
-            <a href="https://twitter.com/" aria-label="Twitter"><i class="bi bi-twitter"></i></a>
-            <a href="https://linkedin.com/" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            <a href="https://github.com/github-john-doe" target="_blank" rel="nofollow noopener noreferrer" aria-label="GitHub"><i class="bi bi-github"></i></a>
+            <a href="https://twitter.com/" target="_blank" rel="nofollow noopener noreferrer" aria-label="Twitter"><i class="bi bi-twitter"></i></a>
+            <a href="https://linkedin.com/" target="_blank" rel="nofollow noopener noreferrer" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
           </div>
         </div>
 
@@ -223,73 +231,6 @@
       formulaire.reset();
       formulaire.querySelectorAll(".is-valid, .is-invalid").forEach(c => c.classList.remove("is-valid", "is-invalid"));
     });
-  </script>
-  <!-- MODALE PROFIL GITHUB -->
-  <div class="modal fade" id="modaleGithub" tabindex="-1" aria-labelledby="titreGithub" aria-hidden="true" data-bs-theme="dark">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h2 class="modal-title fs-5 fw-bold" id="titreGithub">Mon profil GitHub</h2>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
-        </div>
-        <div class="modal-body p-4" id="contenuGithub" aria-live="polite"></div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    // Modale GitHub : change le nom d'utilisateur ici
-    (() => {
-      const UTILISATEUR = "github-john-doe";
-      const contenu = document.getElementById("contenuGithub");
-      let charge = false;
-
-      async function chargerProfil() {
-        contenu.textContent = "Chargement...";
-        try {
-          const reponse = await fetch(`https://api.github.com/users/${UTILISATEUR}`);
-          if (!reponse.ok) throw new Error(reponse.status);
-          const p = await reponse.json();
-
-          contenu.innerHTML = `
-            <div class="row g-4">
-              <div class="col-md-6 text-center"><img class="img-fluid" alt="Photo de profil"></div>
-              <div class="col-md-6">
-                <ul class="list-group list-group-flush">
-                  <li class="list-group-item bg-transparent"><i class="bi bi-person me-2"></i><a target="_blank" rel="noopener"></a></li>
-                  <li class="list-group-item bg-transparent"><i class="bi bi-geo-alt me-2"></i><span></span></li>
-                  <li class="list-group-item bg-transparent"><i class="bi bi-card-text me-2"></i><span></span></li>
-                  <li class="list-group-item bg-transparent"><i class="bi bi-box me-2"></i>Repositories : <span></span></li>
-                  <li class="list-group-item bg-transparent"><i class="bi bi-people me-2"></i>Followers : <span></span></li>
-                  <li class="list-group-item bg-transparent"><i class="bi bi-people me-2"></i>Following : <span></span></li>
-                </ul>
-              </div>
-            </div>`;
-
-          contenu.querySelector("img").src = "../assets/images/modale.jpg";
-          const lien = contenu.querySelector("a");
-          lien.href = p.html_url;
-          lien.textContent = p.name || p.login;
-          const valeurs = [p.location, p.bio, p.public_repos, p.followers, p.following];
-          contenu.querySelectorAll("li span").forEach((span, i) => span.textContent = valeurs[i] ?? "");
-          charge = true;
-        } catch (erreur) {
-          contenu.textContent = "Impossible de charger le profil GitHub. Fermez la fenêtre et réessayez plus tard.";
-        }
-      }
-
-      // Clic sur l'icône GitHub du pied de page
-      document.querySelectorAll('footer a[aria-label="GitHub"]').forEach(icone => {
-        icone.addEventListener("click", (e) => {
-          e.preventDefault();
-          bootstrap.Modal.getOrCreateInstance(document.getElementById("modaleGithub")).show();
-          if (!charge) chargerProfil();
-        });
-      });
-    })();
   </script>
 </body>
 </html>

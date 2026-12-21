@@ -3,7 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Portfolio – John Doe</title>
+  <title>Portfolio – John Doe, développeur web à Lyon</title>
+  <meta name="description" content="Portfolio de John Doe : sites vitrines, e-commerce, API et maquettes réalisés avec PHP, WordPress, Laravel, Symfony et Figma.">
+  <meta name="author" content="John Doe">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="John Doe">
+  <meta property="og:title" content="Portfolio – John Doe, développeur web à Lyon">
+  <meta property="og:description" content="Portfolio de John Doe : sites vitrines, e-commerce, API et maquettes réalisés avec PHP, WordPress, Laravel, Symfony et Figma.">
+  <link rel="icon" type="image/png" href="../assets/images/favicon.png">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -48,6 +56,10 @@
     /* Curseur fleur : rose, et plus foncé sur les liens et boutons */
     body { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2732%27%20height%3D%2732%27%3E%3Cg%20fill%3D%27%23ff8fc7%27%20stroke%3D%27%238a2a5b%27%3E%3Cellipse%20cx%3D%2716%27%20cy%3D%278%27%20rx%3D%275%27%20ry%3D%277%27%20transform%3D%27rotate%280%2016%2016%29%27/%3E%3Cellipse%20cx%3D%2716%27%20cy%3D%278%27%20rx%3D%275%27%20ry%3D%277%27%20transform%3D%27rotate%2872%2016%2016%29%27/%3E%3Cellipse%20cx%3D%2716%27%20cy%3D%278%27%20rx%3D%275%27%20ry%3D%277%27%20transform%3D%27rotate%28144%2016%2016%29%27/%3E%3Cellipse%20cx%3D%2716%27%20cy%3D%278%27%20rx%3D%275%27%20ry%3D%277%27%20transform%3D%27rotate%28216%2016%2016%29%27/%3E%3Cellipse%20cx%3D%2716%27%20cy%3D%278%27%20rx%3D%275%27%20ry%3D%277%27%20transform%3D%27rotate%28288%2016%2016%29%27/%3E%3C/g%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2716%27%20r%3D%274%27%20fill%3D%27%23ffd43b%27/%3E%3C/svg%3E") 16 16, auto; }
     a, button, .btn { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2732%27%20height%3D%2732%27%3E%3Cg%20fill%3D%27%23e0368c%27%20stroke%3D%27%238a2a5b%27%3E%3Cellipse%20cx%3D%2716%27%20cy%3D%278%27%20rx%3D%275%27%20ry%3D%277%27%20transform%3D%27rotate%280%2016%2016%29%27/%3E%3Cellipse%20cx%3D%2716%27%20cy%3D%278%27%20rx%3D%275%27%20ry%3D%277%27%20transform%3D%27rotate%2872%2016%2016%29%27/%3E%3Cellipse%20cx%3D%2716%27%20cy%3D%278%27%20rx%3D%275%27%20ry%3D%277%27%20transform%3D%27rotate%28144%2016%2016%29%27/%3E%3Cellipse%20cx%3D%2716%27%20cy%3D%278%27%20rx%3D%275%27%20ry%3D%277%27%20transform%3D%27rotate%28216%2016%2016%29%27/%3E%3Cellipse%20cx%3D%2716%27%20cy%3D%278%27%20rx%3D%275%27%20ry%3D%277%27%20transform%3D%27rotate%28288%2016%2016%29%27/%3E%3C/g%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2716%27%20r%3D%274%27%20fill%3D%27%23ffd43b%27/%3E%3C/svg%3E") 16 16, pointer; }
+
+    /* Survol des cartes : fond gris clair et légère ombre */
+    .projet-card { transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease; }
+    .projet-card:hover, .projet-card:focus-within { background-color: #efefef; }
   </style>
   <link rel="stylesheet" href="../style.css">
 </head>
@@ -100,9 +112,9 @@
             <a href="mailto:john.doe@gmail.com">john.doe@gmail.com</a>
           </address>
           <div class="social d-flex gap-2">
-            <a href="https://github.com/" aria-label="GitHub"><i class="bi bi-github"></i></a>
-            <a href="https://twitter.com/" aria-label="Twitter"><i class="bi bi-twitter"></i></a>
-            <a href="https://linkedin.com/" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            <a href="https://github.com/github-john-doe" target="_blank" rel="nofollow noopener noreferrer" aria-label="GitHub"><i class="bi bi-github"></i></a>
+            <a href="https://twitter.com/" target="_blank" rel="nofollow noopener noreferrer" aria-label="Twitter"><i class="bi bi-twitter"></i></a>
+            <a href="https://linkedin.com/" target="_blank" rel="nofollow noopener noreferrer" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
           </div>
         </div>
 
@@ -164,73 +176,6 @@
     projets.forEach(({ titre }) => {
       liste.insertAdjacentHTML("beforeend", `<li><a href="portfolio.html">${titre}</a></li>`);
     });
-  </script>
-  <!-- MODALE PROFIL GITHUB -->
-  <div class="modal fade" id="modaleGithub" tabindex="-1" aria-labelledby="titreGithub" aria-hidden="true" data-bs-theme="dark">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h2 class="modal-title fs-5 fw-bold" id="titreGithub">Mon profil GitHub</h2>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
-        </div>
-        <div class="modal-body p-4" id="contenuGithub" aria-live="polite"></div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    // Modale GitHub : change le nom d'utilisateur ici
-    (() => {
-      const UTILISATEUR = "github-john-doe";
-      const contenu = document.getElementById("contenuGithub");
-      let charge = false;
-
-      async function chargerProfil() {
-        contenu.textContent = "Chargement...";
-        try {
-          const reponse = await fetch(`https://api.github.com/users/${UTILISATEUR}`);
-          if (!reponse.ok) throw new Error(reponse.status);
-          const p = await reponse.json();
-
-          contenu.innerHTML = `
-            <div class="row g-4">
-              <div class="col-md-6 text-center"><img class="img-fluid" alt="Photo de profil"></div>
-              <div class="col-md-6">
-                <ul class="list-group list-group-flush">
-                  <li class="list-group-item bg-transparent"><i class="bi bi-person me-2"></i><a target="_blank" rel="noopener"></a></li>
-                  <li class="list-group-item bg-transparent"><i class="bi bi-geo-alt me-2"></i><span></span></li>
-                  <li class="list-group-item bg-transparent"><i class="bi bi-card-text me-2"></i><span></span></li>
-                  <li class="list-group-item bg-transparent"><i class="bi bi-box me-2"></i>Repositories : <span></span></li>
-                  <li class="list-group-item bg-transparent"><i class="bi bi-people me-2"></i>Followers : <span></span></li>
-                  <li class="list-group-item bg-transparent"><i class="bi bi-people me-2"></i>Following : <span></span></li>
-                </ul>
-              </div>
-            </div>`;
-
-          contenu.querySelector("img").src = "../assets/images/modale.jpg";
-          const lien = contenu.querySelector("a");
-          lien.href = p.html_url;
-          lien.textContent = p.name || p.login;
-          const valeurs = [p.location, p.bio, p.public_repos, p.followers, p.following];
-          contenu.querySelectorAll("li span").forEach((span, i) => span.textContent = valeurs[i] ?? "");
-          charge = true;
-        } catch (erreur) {
-          contenu.textContent = "Impossible de charger le profil GitHub. Fermez la fenêtre et réessayez plus tard.";
-        }
-      }
-
-      // Clic sur l'icône GitHub du pied de page
-      document.querySelectorAll('footer a[aria-label="GitHub"]').forEach(icone => {
-        icone.addEventListener("click", (e) => {
-          e.preventDefault();
-          bootstrap.Modal.getOrCreateInstance(document.getElementById("modaleGithub")).show();
-          if (!charge) chargerProfil();
-        });
-      });
-    })();
   </script>
 </body>
 </html>
