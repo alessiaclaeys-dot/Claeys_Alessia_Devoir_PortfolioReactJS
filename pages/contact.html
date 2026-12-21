@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact – John Doe</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <style>
+    /* Navbar */
+    .navbar .nav-link { text-transform: uppercase; }
+    .navbar .nav-link.active { font-weight: 700; text-decoration: underline; }
+
+    /* Titre de page avec trait bleu */
+    .titre-trait { width: 475px; max-width: 80%; height: 6px; background: var(--bs-primary); border: 0; opacity: 1; margin: 2rem auto 3rem; }
+
+    /* Carte principale */
+    .main-card { margin-bottom: 3rem; }
+    .section-title { border-bottom: 3px solid var(--bs-primary); padding-bottom: .75rem; margin-bottom: 2rem; }
+
+    /* Coordonnées et carte */
+    .coordonnees i { margin-right: .35rem; }
+    .carte { width: 100%; height: 500px; border: 0; }
+
+    /* Footer */
+    footer a { color: #fff; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    .social a { font-size: 1.8rem; color: #6c757d; }
+    .social a:hover { color: #fff; text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <div class="container-fluid px-4">
+      <a class="navbar-brand text-uppercase" href="../index.html">John Doe</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+              aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="menu">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="portfolio.html">Portfolio</a></li>
+          <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
+          <li class="nav-item"><a class="nav-link" href="mentions-legales.html">Mentions légales</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- CONTACT -->
+  <main class="container py-5">
+    <div class="text-center">
+      <h1 class="fw-bold">Contact</h1>
+      <p class="mb-0">Pour me contacter en vue d'un entretien ou d'une future collaboration, merci de remplir le formulaire de contact.</p>
+      <hr class="titre-trait">
+    </div>
+
+    <section class="main-card bg-white shadow rounded p-4">
+      <div class="row g-5">
+
+        <!-- Formulaire -->
+        <div class="col-lg-6">
+          <h2 class="section-title h1 fw-bold">Formulaire de contact</h2>
+
+          <div id="confirmation" class="alert alert-success d-none" role="status"></div>
+
+          <form id="formulaire" novalidate>
+            <div class="mb-2">
+              <input type="text" class="form-control" id="nom" name="nom" placeholder="Votre nom" aria-label="Votre nom" required minlength="2">
+              <div class="invalid-feedback">Merci d'indiquer votre nom (2 caractères minimum).</div>
+            </div>
+            <div class="mb-2">
+              <input type="email" class="form-control" id="email" name="email" placeholder="Votre adresse email" aria-label="Votre adresse email" required>
+              <div class="invalid-feedback">Merci d'indiquer une adresse email valide.</div>
+            </div>
+            <div class="mb-2">
+              <input type="tel" class="form-control" id="telephone" name="telephone" placeholder="Votre numéro de téléphone" aria-label="Votre numéro de téléphone"
+                     pattern="[0-9 .+\-]{8,}">
+              <div class="invalid-feedback">Le numéro de téléphone n'est pas valide (chiffres, espaces, + . - ; 8 caractères minimum).</div>
+            </div>
+            <div class="mb-2">
+              <input type="text" class="form-control" id="sujet" name="sujet" placeholder="Sujet" aria-label="Sujet" required>
+              <div class="invalid-feedback">Merci d'indiquer le sujet de votre message.</div>
+            </div>
+            <div class="mb-3">
+              <textarea class="form-control" id="message" name="message" rows="14" placeholder="Votre message" aria-label="Votre message" required minlength="10"></textarea>
+              <div class="invalid-feedback">Votre message doit contenir au moins 10 caractères.</div>
+            </div>
+            <div class="text-center">
+              <button type="submit" class="btn btn-primary">Envoyer</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Coordonnées + carte -->
+        <div class="col-lg-6">
+          <h2 class="section-title h1 fw-bold">Mes coordonnées</h2>
+
+          <div class="coordonnees mb-3">
+            <h3 class="h4 mb-3">John Doe</h3>
+            <div><i class="bi bi-map" aria-hidden="true"></i>40 rue Laure Diebold</div>
+            <div><i class="bi bi-geo-alt" aria-hidden="true"></i>69009 Lyon, France</div>
+            <div><i class="bi bi-phone" aria-hidden="true"></i>10 20 30 40 50</div>
+            <div><i class="bi bi-envelope-paper" aria-hidden="true"></i><a href="mailto:john.doe@gmail.com" class="text-reset text-decoration-none">john.doe@gmail.com</a></div>
+          </div>
+
+          <iframe class="carte" title="Carte : 40 rue Laure Diebold, 69009 Lyon" loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  src="https://www.google.com/maps?q=40+rue+Laure+Diebold,+69009+Lyon&output=embed"></iframe>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-dark text-white py-4">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <h5>John Doe</h5>
+          <address class="mb-3">
+            40 rue Laure Diebold<br>
+            69009 Lyon, France<br>
+            10 20 30 40 50<br>
+            <a href="mailto:john.doe@gmail.com">john.doe@gmail.com</a>
+          </address>
+          <div class="social d-flex gap-2">
+            <a href="https://github.com/" aria-label="GitHub"><i class="bi bi-github"></i></a>
+            <a href="https://twitter.com/" aria-label="Twitter"><i class="bi bi-twitter"></i></a>
+            <a href="https://linkedin.com/" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <h5>Liens utiles</h5>
+          <ul class="list-unstyled">
+            <li><a href="../index.html">Accueil</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="portfolio.html">Portfolio</a></li>
+            <li><a href="contact.html">Me contacter</a></li>
+            <li><a href="mentions-legales.html">Mentions légales</a></li>
+          </ul>
+        </div>
+
+        <div class="col-md-4">
+          <h5>Mes dernières réalisations</h5>
+          <ul class="list-unstyled" id="realisations"><!-- rempli par JavaScript --></ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // 1. Liste des réalisations dans le footer
+    const realisations = ["Fresh Food", "Restaurant Akira", "Espace bien-être", "SEO", "Création d'une API", "Maquette d'un site"];
+    const liste = document.getElementById("realisations");
+    realisations.forEach(titre => {
+      liste.insertAdjacentHTML("beforeend", `<li><a href="portfolio.html">${titre}</a></li>`);
+    });
+
+    // 2. Validation du formulaire
+    const formulaire = document.getElementById("formulaire");
+    const confirmation = document.getElementById("confirmation");
+
+    // Vérifie un champ et affiche ou retire le message d'erreur
+    function verifierChamp(champ) {
+      const valide = champ.checkValidity();
+      champ.classList.toggle("is-invalid", !valide);
+      champ.classList.toggle("is-valid", valide && champ.value.trim() !== "");
+      return valide;
+    }
+
+    // Les erreurs disparaissent dès que le champ devient correct
+    formulaire.querySelectorAll("input, textarea").forEach(champ => {
+      champ.addEventListener("blur", () => verifierChamp(champ));
+      champ.addEventListener("input", () => {
+        if (champ.classList.contains("is-invalid")) verifierChamp(champ);
+      });
+    });
+
+    formulaire.addEventListener("submit", (e) => {
+      e.preventDefault();
+      confirmation.classList.add("d-none");
+
+      let toutEstValide = true;
+      formulaire.querySelectorAll("input, textarea").forEach(champ => {
+        if (!verifierChamp(champ)) toutEstValide = false;
+      });
+
+      if (!toutEstValide) {
+        formulaire.querySelector(".is-invalid").focus();
+        return;
+      }
+
+      // Ici, le message n'est pas réellement envoyé (il faudrait un serveur ou un service comme Formspree)
+      const prenom = document.getElementById("nom").value.trim();
+      confirmation.textContent = `Merci ${prenom}, votre message a bien été envoyé. Je vous répondrai rapidement.`;
+      confirmation.classList.remove("d-none");
+      formulaire.reset();
+      formulaire.querySelectorAll(".is-valid, .is-invalid").forEach(c => c.classList.remove("is-valid", "is-invalid"));
+    });
+  </script>
+</body>
+</html>
