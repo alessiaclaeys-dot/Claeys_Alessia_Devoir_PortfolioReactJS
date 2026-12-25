@@ -1,0 +1,19 @@
+.coordonnees h3 {
+  font-weight: 400 !important;
+}
+.carte {
+  width: 100%;
+  height: 500px;
+  border: 0;
+}
+.coordonnees i {
+  margin-right: 0.25rem;
+}
+@media (max-width: 767px) {
+  .carte {
+    height: 320px;
+  }
+  #message {
+    height: 14rem;
+  }
+}

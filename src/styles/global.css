@@ -1,0 +1,92 @@
+body {
+  font-family: "Nunito Sans", sans-serif;
+}
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+footer {
+  margin-top: auto;
+}
+h1,
+h2,
+h3,
+.fw-bold,
+.navbar .active {
+  font-weight: 600 !important;
+}
+.navbar {
+  --bs-navbar-color: white;
+}
+.navbar .nav-link:hover,
+.navbar-brand:hover {
+  text-decoration: underline;
+}
+footer .container {
+  max-width: 1224px;
+}
+footer a {
+  color: white;
+  text-decoration: none;
+}
+footer a:hover {
+  font-weight: 700;
+}
+footer .social a {
+  font-size: 2rem;
+  color: #6c757d;
+}
+footer .social a:hover {
+  color: white;
+}
+footer .h4 {
+  font-weight: 400 !important;
+}
+/* Bannière et cartes communes aux services et au portfolio. */
+.banner {
+  width: 100%;
+  aspect-ratio: 1920/300;
+  min-height: 160px;
+  background: url(/images/banner.jpg) center/cover;
+}
+.section-title {
+  padding-bottom: 1rem;
+  border-bottom: 4px solid var(--bs-primary);
+  margin-bottom: 3rem;
+}
+.titre-trait {
+  opacity: 1;
+  border: 0;
+  background: var(--bs-primary);
+  height: 6px;
+  width: min(475px, 80%);
+  margin: 2rem auto 4rem;
+}
+.card {
+  transition:
+    background-color 0.2s,
+    box-shadow 0.2s;
+}
+.card:hover,
+.card:focus-within {
+  background: #efefef;
+  box-shadow: 0 0.4rem 1rem #0002;
+}
+@media (min-width: 992px) {
+  .main-card {
+    margin-inline: -0.75rem;
+  }
+}
+@media (max-width: 767px) {
+  footer {
+    text-align: center;
+  }
+  .social {
+    justify-content: center;
+  }
+  .titre-trait,
+  .section-title {
+    margin-bottom: 2rem;
+  }
+}
