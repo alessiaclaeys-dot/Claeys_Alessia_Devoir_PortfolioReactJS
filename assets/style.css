@@ -33,9 +33,6 @@ footer a:hover { text-decoration: underline; font-weight: 700; }
 footer .social a { font-size: 1.8rem; color: #6c757d; }
 footer .social a:hover { color: #fff; text-decoration: none; }
 
-/* Bandeau (services, portfolio) */
-.banner { height: 300px; background: url("./assets/images/banner.jpg") center / cover no-repeat, #0b2a7a; }
-
 /* Titre de page avec trait bleu (services, portfolio, contact) */
 .titre-trait { width: 475px; max-width: 80%; height: 6px; background: var(--bs-primary); border: 0; opacity: 1; margin: 2rem auto 3.5rem; }
 
@@ -44,7 +41,6 @@ footer .social a:hover { color: #fff; text-decoration: none; }
 
 /* Téléphones */
 @media (max-width: 576px) {
-  .banner { height: 160px; }
   footer { text-align: center; }
   .social { justify-content: center; }
 }
