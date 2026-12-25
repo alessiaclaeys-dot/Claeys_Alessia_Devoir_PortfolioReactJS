@@ -1,0 +1,37 @@
+.hero {
+  min-height: calc(100vh - 56px);
+  background:
+    linear-gradient(#0006, #0006),
+    url(/images/hero-bg.jpg) center/cover;
+}
+.about-img {
+  aspect-ratio: 2;
+  object-fit: cover;
+}
+#apropos {
+  margin-block: 3rem;
+}
+/* Les sélecteurs assurent la compatibilité avec les navigateurs sans attr() typé. */
+.progress[aria-valuenow="50"] .progress-bar {
+  width: 50%;
+}
+.progress[aria-valuenow="60"] .progress-bar {
+  width: 60%;
+}
+.progress[aria-valuenow="70"] .progress-bar {
+  width: 70%;
+}
+.progress[aria-valuenow="80"] .progress-bar {
+  width: 80%;
+}
+.progress[aria-valuenow="90"] .progress-bar {
+  width: 90%;
+}
+@supports (width: attr(data-value %)) {
+  .progress[aria-valuenow] {
+    --niveau: attr(aria-valuenow %);
+  }
+  .progress[aria-valuenow] .progress-bar {
+    width: var(--niveau);
+  }
+}

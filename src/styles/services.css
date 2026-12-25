@@ -1,0 +1,4 @@
+/* Espacement des icônes dans les cartes de services. */
+.icone-service {
+  margin-block: 3rem 1rem;
+}

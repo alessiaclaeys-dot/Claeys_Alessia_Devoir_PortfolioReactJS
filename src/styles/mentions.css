@@ -1,0 +1,6 @@
+#editeur .h4 {
+  font-weight: 400 !important;
+}
+.mentions h1 + .titre-trait {
+  margin-top: 1.5rem;
+}
