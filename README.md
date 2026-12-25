@@ -12,8 +12,26 @@ npm ci
 npm run dev
 ```
 
-Ouvrir l’adresse affichée par Vite, généralement http://127.0.0.1:5173/. Arrêter avec Ctrl+C.
-Exécuter les commandes à la racine du dépôt, dans le dossier qui contient package.json.
+### Windows et PowerShell
+
+Si PowerShell bloque `npm.ps1`, utiliser ces commandes à la place de celles indiquées plus haut, sans modifier les paramètres de sécurité de Windows.
+
+```powershell
+npm.cmd ci
+npm.cmd run dev
+```
+
+La première commande installe les dépendances. Pour les démarrages suivants, `npm.cmd run dev` suffit si les dépendances sont à jour.
+
+### Voir le portfolio dans Google Chrome
+
+1. Garder le terminal ouvert. Si Vite indique que le projet est déjà lancé, utiliser le lien affiché dans son message.
+2. Copier l’adresse indiquée par Vite, généralement [http://127.0.0.1:5173/](http://127.0.0.1:5173/), dans la barre d’adresse de Chrome et appuyer sur **Entrée**. Dans VS Code, **Ctrl + clic** sur le lien ouvre le navigateur par défaut.
+3. Enregistrer les modifications avec **Ctrl + S** dans VS Code. Vite actualise automatiquement la page.
+
+Un double-clic sur `index.html` peut afficher une page blanche, car le navigateur a besoin de Vite pour charger le code JSX.
+
+Pour arrêter le serveur, appuyer sur **Ctrl + C** dans le terminal qui l’exécute.
 
 ## Organisation
 
